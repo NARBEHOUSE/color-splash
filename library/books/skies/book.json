@@ -1,0 +1,122 @@
+{
+ "id": "skies",
+ "title": "Sunsets and Skies",
+ "shelf": "sky-water",
+ "palettes": [
+  "Classic",
+  "Sunset",
+  "Night"
+ ],
+ "ambient": "breeze",
+ "finishSound": "chimes",
+ "pages": [
+  {
+   "id": "rainbow-clouds",
+   "title": "Rainbow",
+   "kind": "simple",
+   "steps": 7,
+   "cviSteps": 5,
+   "thumb": "pages/rainbow-clouds-thumb.svg",
+   "json": "pages/rainbow-clouds.json"
+  },
+  {
+   "id": "sunset-hills",
+   "title": "Sunset over the Hills",
+   "kind": "detailed",
+   "steps": 15,
+   "cviSteps": 5,
+   "thumb": "pages/sunset-hills-thumb.svg",
+   "json": "pages/sunset-hills.json"
+  },
+  {
+   "id": "moon-stars",
+   "title": "Moon and Stars",
+   "kind": "simple",
+   "steps": 5,
+   "cviSteps": 4,
+   "thumb": "pages/moon-stars-thumb.svg",
+   "json": "pages/moon-stars.json"
+  },
+  {
+   "id": "rainbow-town",
+   "title": "After the Rain",
+   "kind": "detailed",
+   "steps": 21,
+   "cviSteps": 6,
+   "thumb": "pages/rainbow-town-thumb.svg",
+   "json": "pages/rainbow-town.json"
+  },
+  {
+   "id": "raincloud",
+   "title": "Rain Cloud",
+   "kind": "simple",
+   "steps": 4,
+   "cviSteps": 4,
+   "thumb": "pages/raincloud-thumb.svg",
+   "json": "pages/raincloud.json"
+  },
+  {
+   "id": "night-lake",
+   "title": "Night Sky",
+   "kind": "detailed",
+   "steps": 20,
+   "cviSteps": 6,
+   "thumb": "pages/night-lake-thumb.svg",
+   "json": "pages/night-lake.json"
+  },
+  {
+   "id": "lighthouse",
+   "title": "Lighthouse",
+   "kind": "simple",
+   "steps": 6,
+   "cviSteps": 4,
+   "thumb": "pages/lighthouse-thumb.svg",
+   "json": "pages/lighthouse.json"
+  },
+  {
+   "id": "beach-day",
+   "title": "Beach Day",
+   "kind": "detailed",
+   "steps": 21,
+   "cviSteps": 6,
+   "thumb": "pages/beach-day-thumb.svg",
+   "json": "pages/beach-day.json"
+  },
+  {
+   "id": "sunrise",
+   "title": "Sunrise",
+   "kind": "simple",
+   "steps": 5,
+   "cviSteps": 4,
+   "thumb": "pages/sunrise-thumb.svg",
+   "json": "pages/sunrise.json"
+  },
+  {
+   "id": "lake-dock",
+   "title": "Lake Dock",
+   "kind": "detailed",
+   "steps": 19,
+   "cviSteps": 6,
+   "thumb": "pages/lake-dock-thumb.svg",
+   "json": "pages/lake-dock.json"
+  },
+  {
+   "id": "sailboat-sunset",
+   "title": "Evening Sail",
+   "kind": "simple",
+   "steps": 5,
+   "cviSteps": 4,
+   "thumb": "pages/sailboat-sunset-thumb.svg",
+   "json": "pages/sailboat-sunset.json"
+  },
+  {
+   "id": "palm-sunset",
+   "title": "Tropical Sunset",
+   "kind": "detailed",
+   "steps": 14,
+   "cviSteps": 6,
+   "thumb": "pages/palm-sunset-thumb.svg",
+   "json": "pages/palm-sunset.json"
+  }
+ ]
+}

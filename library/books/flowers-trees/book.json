@@ -1,0 +1,122 @@
+{
+ "id": "flowers-trees",
+ "title": "Flowers and Trees",
+ "shelf": "nature",
+ "palettes": [
+  "Classic",
+  "Sunset",
+  "Candy"
+ ],
+ "ambient": "meadow",
+ "finishSound": "birds",
+ "pages": [
+  {
+   "id": "sunflower",
+   "title": "Sunflower",
+   "kind": "simple",
+   "steps": 5,
+   "cviSteps": 6,
+   "thumb": "pages/sunflower-thumb.svg",
+   "json": "pages/sunflower.json"
+  },
+  {
+   "id": "sunflower-field",
+   "title": "Sunflower Field",
+   "kind": "detailed",
+   "steps": 13,
+   "cviSteps": 5,
+   "thumb": "pages/sunflower-field-thumb.svg",
+   "json": "pages/sunflower-field.json"
+  },
+  {
+   "id": "tulips",
+   "title": "Tulips",
+   "kind": "simple",
+   "steps": 6,
+   "cviSteps": 5,
+   "thumb": "pages/tulips-thumb.svg",
+   "json": "pages/tulips.json"
+  },
+  {
+   "id": "pine-forest",
+   "title": "Pine Forest",
+   "kind": "detailed",
+   "steps": 17,
+   "cviSteps": 6,
+   "thumb": "pages/pine-forest-thumb.svg",
+   "json": "pages/pine-forest.json"
+  },
+  {
+   "id": "flower-pot",
+   "title": "Flower Pot",
+   "kind": "simple",
+   "steps": 8,
+   "cviSteps": 5,
+   "thumb": "pages/flower-pot-thumb.svg",
+   "json": "pages/flower-pot.json"
+  },
+  {
+   "id": "flower-garden",
+   "title": "Flower Garden",
+   "kind": "detailed",
+   "steps": 26,
+   "cviSteps": 6,
+   "thumb": "pages/flower-garden-thumb.svg",
+   "json": "pages/flower-garden.json"
+  },
+  {
+   "id": "apple-tree",
+   "title": "Apple Tree",
+   "kind": "simple",
+   "steps": 3,
+   "cviSteps": 4,
+   "thumb": "pages/apple-tree-thumb.svg",
+   "json": "pages/apple-tree.json"
+  },
+  {
+   "id": "snowy-peaks",
+   "title": "Snowy Peaks",
+   "kind": "detailed",
+   "steps": 14,
+   "cviSteps": 6,
+   "thumb": "pages/snowy-peaks-thumb.svg",
+   "json": "pages/snowy-peaks.json"
+  },
+  {
+   "id": "mushrooms",
+   "title": "Mushrooms",
+   "kind": "simple",
+   "steps": 5,
+   "cviSteps": 4,
+   "thumb": "pages/mushrooms-thumb.svg",
+   "json": "pages/mushrooms.json"
+  },
+  {
+   "id": "cactus-desert",
+   "title": "Desert at Noon",
+   "kind": "detailed",
+   "steps": 13,
+   "cviSteps": 6,
+   "thumb": "pages/cactus-desert-thumb.svg",
+   "json": "pages/cactus-desert.json"
+  },
+  {
+   "id": "cactus-pot",
+   "title": "Cactus",
+   "kind": "simple",
+   "steps": 6,
+   "cviSteps": 5,
+   "thumb": "pages/cactus-pot-thumb.svg",
+   "json": "pages/cactus-pot.json"
+  },
+  {
+   "id": "rainforest",
+   "title": "Rainforest",
+   "kind": "detailed",
+   "steps": 23,
+   "cviSteps": 6,
+   "thumb": "pages/rainforest-thumb.svg",
+   "json": "pages/rainforest.json"
+  }
+ ]
+}

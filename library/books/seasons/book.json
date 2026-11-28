@@ -1,0 +1,122 @@
+{
+ "id": "seasons",
+ "title": "All Year Round",
+ "shelf": "seasons",
+ "palettes": [
+  "Classic",
+  "Sunshine",
+  "Rainbow"
+ ],
+ "ambient": "seasons",
+ "finishSound": "birds",
+ "pages": [
+  {
+   "id": "rain-boots",
+   "title": "Rain Boots",
+   "kind": "simple",
+   "steps": 6,
+   "cviSteps": 5,
+   "thumb": "pages/rain-boots-thumb.svg",
+   "json": "pages/rain-boots.json"
+  },
+  {
+   "id": "spring-kites",
+   "title": "Kites in Spring",
+   "kind": "detailed",
+   "steps": 19,
+   "cviSteps": 6,
+   "thumb": "pages/spring-kites-thumb.svg",
+   "json": "pages/spring-kites.json"
+  },
+  {
+   "id": "baby-chick",
+   "title": "Baby Chick",
+   "kind": "simple",
+   "steps": 6,
+   "cviSteps": 5,
+   "thumb": "pages/baby-chick-thumb.svg",
+   "json": "pages/baby-chick.json"
+  },
+  {
+   "id": "lemonade-stand",
+   "title": "Lemonade Stand",
+   "kind": "detailed",
+   "steps": 18,
+   "cviSteps": 6,
+   "thumb": "pages/lemonade-stand-thumb.svg",
+   "json": "pages/lemonade-stand.json"
+  },
+  {
+   "id": "sand-pail",
+   "title": "Sand Pail",
+   "kind": "simple",
+   "steps": 7,
+   "cviSteps": 5,
+   "thumb": "pages/sand-pail-thumb.svg",
+   "json": "pages/sand-pail.json"
+  },
+  {
+   "id": "picnic",
+   "title": "Summer Picnic",
+   "kind": "detailed",
+   "steps": 24,
+   "cviSteps": 6,
+   "thumb": "pages/picnic-thumb.svg",
+   "json": "pages/picnic.json"
+  },
+  {
+   "id": "pumpkin",
+   "title": "Big Pumpkin",
+   "kind": "simple",
+   "steps": 6,
+   "cviSteps": 4,
+   "thumb": "pages/pumpkin-thumb.svg",
+   "json": "pages/pumpkin.json"
+  },
+  {
+   "id": "raking-leaves",
+   "title": "Raking Leaves",
+   "kind": "detailed",
+   "steps": 30,
+   "cviSteps": 6,
+   "thumb": "pages/raking-leaves-thumb.svg",
+   "json": "pages/raking-leaves.json"
+  },
+  {
+   "id": "acorns",
+   "title": "Acorns",
+   "kind": "simple",
+   "steps": 6,
+   "cviSteps": 4,
+   "thumb": "pages/acorns-thumb.svg",
+   "json": "pages/acorns.json"
+  },
+  {
+   "id": "sledding",
+   "title": "Sledding Hill",
+   "kind": "detailed",
+   "steps": 24,
+   "cviSteps": 6,
+   "thumb": "pages/sledding-thumb.svg",
+   "json": "pages/sledding.json"
+  },
+  {
+   "id": "snowflake",
+   "title": "Snowflake",
+   "kind": "simple",
+   "steps": 3,
+   "cviSteps": 4,
+   "thumb": "pages/snowflake-thumb.svg",
+   "json": "pages/snowflake.json"
+  },
+  {
+   "id": "snow-fort",
+   "title": "Snow Fort",
+   "kind": "detailed",
+   "steps": 20,
+   "cviSteps": 6,
+   "thumb": "pages/snow-fort-thumb.svg",
+   "json": "pages/snow-fort.json"
+  }
+ ]
+}

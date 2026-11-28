@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/bennyshub/shared/usage-analytics.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NARBE Color Splash</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/bennyshub/images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/bennyshub/images/favicon-16.png">
+<link href="/bennyshub/shared/offline-vendor/fonts/baloo2.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=2026.11.28.2">
+<link rel="stylesheet" href="/bennyshub/shared/scan-status-badge.css">
+</head>
+<body>
+
+<div id="ncs" data-screen="loading"></div>
+
+<!-- Shared hub modules, in the hub's required order, before any game script. -->
+<script src="/bennyshub/shared/safe-audio.js" onerror="console.warn('safe-audio.js not loaded')"></script>
+<script src="/bennyshub/shared/platform.js"></script>
+<script src="/bennyshub/shared/scan-status-badge.js"></script>
+<script src="/bennyshub/shared/choice-scan.js"></script>
+<script src="/bennyshub/shared/choice-scan-adapter.js"></script>
+<script src="/bennyshub/shared/voice-manager.js" onerror="console.warn('voice-manager.js not loaded')"></script>
+<script src="/bennyshub/shared/communication-channel.js"></script>
+<script src="/bennyshub/shared/communication-speech.js"></script>
+<script src="/bennyshub/shared/scan-manager.js" onerror="console.warn('scan-manager.js not loaded')"></script>
+<script src="/bennyshub/shared/ios-audio-fix.js" onerror="console.warn('ios-audio-fix.js not loaded')"></script>
+
+<!-- Game modules. colors, regions and describe are plain JS that also run in the Node tests. -->
+<script src="js/colors.js?v=2026.11.28.2"></script>
+<script src="js/settings.js?v=2026.11.28.2"></script>
+<script src="js/progress.js?v=2026.11.28.2"></script>
+<script src="js/library.js?v=2026.11.28.2"></script>
+<script src="js/sound.js?v=2026.11.28.2"></script>
+<script src="js/voice.js?v=2026.11.28.2"></script>
+<script src="js/describe.js?v=2026.11.28.2"></script>
+<script src="js/page.js?v=2026.11.28.2"></script>
+<script src="js/input.js?v=2026.11.28.2"></script>
+<script src="js/game.js?v=2026.11.28.2"></script>
+<script src="js/ui.js?v=2026.11.28.2"></script>
+<script src="js/main.js?v=2026.11.28.2"></script>
+
+</body>
+</html>

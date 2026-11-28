@@ -1,0 +1,122 @@
+{
+ "id": "things-that-go",
+ "title": "Things That Go",
+ "shelf": "things-that-go",
+ "palettes": [
+  "Classic",
+  "Sunset",
+  "Neon"
+ ],
+ "ambient": "go",
+ "finishSound": "honk",
+ "pages": [
+  {
+   "id": "car",
+   "title": "Little Car",
+   "kind": "simple",
+   "steps": 5,
+   "cviSteps": 5,
+   "thumb": "pages/car-thumb.svg",
+   "json": "pages/car.json"
+  },
+  {
+   "id": "fire-truck",
+   "title": "Fire Truck",
+   "kind": "detailed",
+   "steps": 21,
+   "cviSteps": 6,
+   "thumb": "pages/fire-truck-thumb.svg",
+   "json": "pages/fire-truck.json"
+  },
+  {
+   "id": "sailboat",
+   "title": "Sailboat",
+   "kind": "simple",
+   "steps": 6,
+   "cviSteps": 4,
+   "thumb": "pages/sailboat-thumb.svg",
+   "json": "pages/sailboat.json"
+  },
+  {
+   "id": "rocket-launch",
+   "title": "Rocket Launch",
+   "kind": "detailed",
+   "steps": 19,
+   "cviSteps": 6,
+   "thumb": "pages/rocket-launch-thumb.svg",
+   "json": "pages/rocket-launch.json"
+  },
+  {
+   "id": "hot-air-balloon",
+   "title": "Hot Air Balloon",
+   "kind": "simple",
+   "steps": 8,
+   "cviSteps": 4,
+   "thumb": "pages/hot-air-balloon-thumb.svg",
+   "json": "pages/hot-air-balloon.json"
+  },
+  {
+   "id": "steam-train",
+   "title": "Steam Train",
+   "kind": "detailed",
+   "steps": 18,
+   "cviSteps": 6,
+   "thumb": "pages/steam-train-thumb.svg",
+   "json": "pages/steam-train.json"
+  },
+  {
+   "id": "airplane",
+   "title": "Airplane",
+   "kind": "simple",
+   "steps": 5,
+   "cviSteps": 4,
+   "thumb": "pages/airplane-thumb.svg",
+   "json": "pages/airplane.json"
+  },
+  {
+   "id": "school-bus",
+   "title": "School Bus",
+   "kind": "detailed",
+   "steps": 20,
+   "cviSteps": 6,
+   "thumb": "pages/school-bus-thumb.svg",
+   "json": "pages/school-bus.json"
+  },
+  {
+   "id": "tugboat",
+   "title": "Tugboat",
+   "kind": "simple",
+   "steps": 7,
+   "cviSteps": 4,
+   "thumb": "pages/tugboat-thumb.svg",
+   "json": "pages/tugboat.json"
+  },
+  {
+   "id": "airport",
+   "title": "Up in the Air",
+   "kind": "detailed",
+   "steps": 29,
+   "cviSteps": 5,
+   "thumb": "pages/airport-thumb.svg",
+   "json": "pages/airport.json"
+  },
+  {
+   "id": "train-engine",
+   "title": "Train Engine",
+   "kind": "simple",
+   "steps": 8,
+   "cviSteps": 5,
+   "thumb": "pages/train-engine-thumb.svg",
+   "json": "pages/train-engine.json"
+  },
+  {
+   "id": "submarine",
+   "title": "Submarine",
+   "kind": "detailed",
+   "steps": 20,
+   "cviSteps": 6,
+   "thumb": "pages/submarine-thumb.svg",
+   "json": "pages/submarine.json"
+  }
+ ]
+}

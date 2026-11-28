@@ -1,0 +1,122 @@
+{
+ "id": "treats-fun",
+ "title": "Treats and Fun",
+ "shelf": "food-fun",
+ "palettes": [
+  "Classic",
+  "Candy",
+  "Neon"
+ ],
+ "ambient": "treats",
+ "finishSound": "party",
+ "pages": [
+  {
+   "id": "ice-cream-cone",
+   "title": "Ice Cream Cone",
+   "kind": "simple",
+   "steps": 7,
+   "cviSteps": 5,
+   "thumb": "pages/ice-cream-cone-thumb.svg",
+   "json": "pages/ice-cream-cone.json"
+  },
+  {
+   "id": "birthday-cake",
+   "title": "Birthday Cake",
+   "kind": "detailed",
+   "steps": 17,
+   "cviSteps": 6,
+   "thumb": "pages/birthday-cake-thumb.svg",
+   "json": "pages/birthday-cake.json"
+  },
+  {
+   "id": "cupcake",
+   "title": "Cupcake",
+   "kind": "simple",
+   "steps": 8,
+   "cviSteps": 5,
+   "thumb": "pages/cupcake-thumb.svg",
+   "json": "pages/cupcake.json"
+  },
+  {
+   "id": "pizza-party",
+   "title": "Pizza Party",
+   "kind": "detailed",
+   "steps": 20,
+   "cviSteps": 6,
+   "thumb": "pages/pizza-party-thumb.svg",
+   "json": "pages/pizza-party.json"
+  },
+  {
+   "id": "donut",
+   "title": "Donut",
+   "kind": "simple",
+   "steps": 8,
+   "cviSteps": 5,
+   "thumb": "pages/donut-thumb.svg",
+   "json": "pages/donut.json"
+  },
+  {
+   "id": "soccer-goal",
+   "title": "Soccer Goal",
+   "kind": "detailed",
+   "steps": 16,
+   "cviSteps": 5,
+   "thumb": "pages/soccer-goal-thumb.svg",
+   "json": "pages/soccer-goal.json"
+  },
+  {
+   "id": "pizza-slice",
+   "title": "Pizza Slice",
+   "kind": "simple",
+   "steps": 5,
+   "cviSteps": 5,
+   "thumb": "pages/pizza-slice-thumb.svg",
+   "json": "pages/pizza-slice.json"
+  },
+  {
+   "id": "drum-set",
+   "title": "Drum Set",
+   "kind": "detailed",
+   "steps": 20,
+   "cviSteps": 5,
+   "thumb": "pages/drum-set-thumb.svg",
+   "json": "pages/drum-set.json"
+  },
+  {
+   "id": "balloons",
+   "title": "Balloons",
+   "kind": "simple",
+   "steps": 7,
+   "cviSteps": 6,
+   "thumb": "pages/balloons-thumb.svg",
+   "json": "pages/balloons.json"
+  },
+  {
+   "id": "ice-cream-stand",
+   "title": "Ice Cream Stand",
+   "kind": "detailed",
+   "steps": 22,
+   "cviSteps": 6,
+   "thumb": "pages/ice-cream-stand-thumb.svg",
+   "json": "pages/ice-cream-stand.json"
+  },
+  {
+   "id": "drum",
+   "title": "Drum",
+   "kind": "simple",
+   "steps": 6,
+   "cviSteps": 4,
+   "thumb": "pages/drum-thumb.svg",
+   "json": "pages/drum.json"
+  },
+  {
+   "id": "game-night",
+   "title": "Game Night",
+   "kind": "detailed",
+   "steps": 23,
+   "cviSteps": 5,
+   "thumb": "pages/game-night-thumb.svg",
+   "json": "pages/game-night.json"
+  }
+ ]
+}

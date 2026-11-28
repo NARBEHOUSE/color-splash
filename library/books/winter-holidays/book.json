@@ -1,0 +1,122 @@
+{
+ "id": "winter-holidays",
+ "title": "Winter Holidays",
+ "shelf": "holidays",
+ "palettes": [
+  "Classic",
+  "Candy Cane",
+  "Northern Lights"
+ ],
+ "ambient": "winter",
+ "finishSound": "bells",
+ "pages": [
+  {
+   "id": "snowman-night",
+   "title": "Snowman at Night",
+   "kind": "simple",
+   "steps": 7,
+   "cviSteps": 4,
+   "thumb": "pages/snowman-night-thumb.svg",
+   "json": "pages/snowman-night.json"
+  },
+  {
+   "id": "menorah",
+   "title": "Hanukkah Menorah",
+   "kind": "detailed",
+   "steps": 16,
+   "cviSteps": 5,
+   "thumb": "pages/menorah-thumb.svg",
+   "json": "pages/menorah.json"
+  },
+  {
+   "id": "kinara",
+   "title": "Kwanzaa Kinara",
+   "kind": "detailed",
+   "steps": 16,
+   "cviSteps": 5,
+   "thumb": "pages/kinara-thumb.svg",
+   "json": "pages/kinara.json"
+  },
+  {
+   "id": "gift-box",
+   "title": "Gift Box",
+   "kind": "simple",
+   "steps": 6,
+   "cviSteps": 4,
+   "thumb": "pages/gift-box-thumb.svg",
+   "json": "pages/gift-box.json"
+  },
+  {
+   "id": "holiday-tree",
+   "title": "Holiday Tree",
+   "kind": "detailed",
+   "steps": 17,
+   "cviSteps": 6,
+   "thumb": "pages/holiday-tree-thumb.svg",
+   "json": "pages/holiday-tree.json"
+  },
+  {
+   "id": "mittens",
+   "title": "Cozy Mittens",
+   "kind": "simple",
+   "steps": 5,
+   "cviSteps": 4,
+   "thumb": "pages/mittens-thumb.svg",
+   "json": "pages/mittens.json"
+  },
+  {
+   "id": "gingerbread-house",
+   "title": "Gingerbread House",
+   "kind": "detailed",
+   "steps": 16,
+   "cviSteps": 6,
+   "thumb": "pages/gingerbread-house-thumb.svg",
+   "json": "pages/gingerbread-house.json"
+  },
+  {
+   "id": "hot-cocoa",
+   "title": "Hot Cocoa",
+   "kind": "simple",
+   "steps": 7,
+   "cviSteps": 6,
+   "thumb": "pages/hot-cocoa-thumb.svg",
+   "json": "pages/hot-cocoa.json"
+  },
+  {
+   "id": "new-year-fireworks",
+   "title": "New Year Fireworks",
+   "kind": "detailed",
+   "steps": 16,
+   "cviSteps": 6,
+   "thumb": "pages/new-year-fireworks-thumb.svg",
+   "json": "pages/new-year-fireworks.json"
+  },
+  {
+   "id": "wreath",
+   "title": "Holiday Wreath",
+   "kind": "simple",
+   "steps": 5,
+   "cviSteps": 4,
+   "thumb": "pages/wreath-thumb.svg",
+   "json": "pages/wreath.json"
+  },
+  {
+   "id": "fireplace",
+   "title": "Cozy Fireplace",
+   "kind": "detailed",
+   "steps": 22,
+   "cviSteps": 6,
+   "thumb": "pages/fireplace-thumb.svg",
+   "json": "pages/fireplace.json"
+  },
+  {
+   "id": "snow-globe",
+   "title": "Snow Globe",
+   "kind": "simple",
+   "steps": 8,
+   "cviSteps": 5,
+   "thumb": "pages/snow-globe-thumb.svg",
+   "json": "pages/snow-globe.json"
+  }
+ ]
+}

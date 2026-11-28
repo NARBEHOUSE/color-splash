@@ -1,0 +1,122 @@
+{
+ "id": "places",
+ "title": "Places to Go",
+ "shelf": "places",
+ "palettes": [
+  "Classic",
+  "Sunset",
+  "Neon"
+ ],
+ "ambient": "places",
+ "finishSound": "cheer",
+ "pages": [
+  {
+   "id": "tent",
+   "title": "Camping Tent",
+   "kind": "simple",
+   "steps": 7,
+   "cviSteps": 4,
+   "thumb": "pages/tent-thumb.svg",
+   "json": "pages/tent.json"
+  },
+  {
+   "id": "campfire",
+   "title": "Campfire",
+   "kind": "detailed",
+   "steps": 18,
+   "cviSteps": 6,
+   "thumb": "pages/campfire-thumb.svg",
+   "json": "pages/campfire.json"
+  },
+  {
+   "id": "little-house",
+   "title": "Little House",
+   "kind": "simple",
+   "steps": 7,
+   "cviSteps": 5,
+   "thumb": "pages/little-house-thumb.svg",
+   "json": "pages/little-house.json"
+  },
+  {
+   "id": "city-skyline",
+   "title": "City Skyline",
+   "kind": "detailed",
+   "steps": 12,
+   "cviSteps": 5,
+   "thumb": "pages/city-skyline-thumb.svg",
+   "json": "pages/city-skyline.json"
+  },
+  {
+   "id": "playground-slide",
+   "title": "Slide",
+   "kind": "simple",
+   "steps": 5,
+   "cviSteps": 4,
+   "thumb": "pages/playground-slide-thumb.svg",
+   "json": "pages/playground-slide.json"
+  },
+  {
+   "id": "playground",
+   "title": "Playground",
+   "kind": "detailed",
+   "steps": 18,
+   "cviSteps": 6,
+   "thumb": "pages/playground-thumb.svg",
+   "json": "pages/playground.json"
+  },
+  {
+   "id": "red-barn",
+   "title": "Barn",
+   "kind": "simple",
+   "steps": 7,
+   "cviSteps": 5,
+   "thumb": "pages/red-barn-thumb.svg",
+   "json": "pages/red-barn.json"
+  },
+  {
+   "id": "small-town",
+   "title": "Small Town",
+   "kind": "detailed",
+   "steps": 28,
+   "cviSteps": 6,
+   "thumb": "pages/small-town-thumb.svg",
+   "json": "pages/small-town.json"
+  },
+  {
+   "id": "mailbox",
+   "title": "Mailbox",
+   "kind": "simple",
+   "steps": 8,
+   "cviSteps": 4,
+   "thumb": "pages/mailbox-thumb.svg",
+   "json": "pages/mailbox.json"
+  },
+  {
+   "id": "treehouse",
+   "title": "Treehouse",
+   "kind": "detailed",
+   "steps": 18,
+   "cviSteps": 6,
+   "thumb": "pages/treehouse-thumb.svg",
+   "json": "pages/treehouse.json"
+  },
+  {
+   "id": "park-bench",
+   "title": "Park Bench",
+   "kind": "simple",
+   "steps": 6,
+   "cviSteps": 4,
+   "thumb": "pages/park-bench-thumb.svg",
+   "json": "pages/park-bench.json"
+  },
+  {
+   "id": "carnival",
+   "title": "Carnival",
+   "kind": "detailed",
+   "steps": 30,
+   "cviSteps": 6,
+   "thumb": "pages/carnival-thumb.svg",
+   "json": "pages/carnival.json"
+  }
+ ]
+}

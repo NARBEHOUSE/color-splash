@@ -1,0 +1,122 @@
+{
+ "id": "ocean",
+ "title": "Ocean Friends",
+ "shelf": "animals",
+ "palettes": [
+  "Classic",
+  "Sunset",
+  "Neon"
+ ],
+ "ambient": "ocean",
+ "finishSound": "waves",
+ "pages": [
+  {
+   "id": "sea-turtle",
+   "title": "Sea Turtle",
+   "kind": "detailed",
+   "steps": 15,
+   "cviSteps": 5,
+   "thumb": "pages/sea-turtle-thumb.svg",
+   "json": "pages/sea-turtle.json"
+  },
+  {
+   "id": "whale",
+   "title": "Happy Whale",
+   "kind": "simple",
+   "steps": 5,
+   "cviSteps": 4,
+   "thumb": "pages/whale-thumb.svg",
+   "json": "pages/whale.json"
+  },
+  {
+   "id": "octopus",
+   "title": "Octopus",
+   "kind": "simple",
+   "steps": 6,
+   "cviSteps": 4,
+   "thumb": "pages/octopus-thumb.svg",
+   "json": "pages/octopus.json"
+  },
+  {
+   "id": "dolphins",
+   "title": "Jumping Dolphins",
+   "kind": "detailed",
+   "steps": 11,
+   "cviSteps": 6,
+   "thumb": "pages/dolphins-thumb.svg",
+   "json": "pages/dolphins.json"
+  },
+  {
+   "id": "crab",
+   "title": "Crab",
+   "kind": "simple",
+   "steps": 4,
+   "cviSteps": 4,
+   "thumb": "pages/crab-thumb.svg",
+   "json": "pages/crab.json"
+  },
+  {
+   "id": "clownfish-reef",
+   "title": "Coral Reef",
+   "kind": "detailed",
+   "steps": 16,
+   "cviSteps": 6,
+   "thumb": "pages/clownfish-reef-thumb.svg",
+   "json": "pages/clownfish-reef.json"
+  },
+  {
+   "id": "jellyfish",
+   "title": "Jellyfish",
+   "kind": "simple",
+   "steps": 6,
+   "cviSteps": 4,
+   "thumb": "pages/jellyfish-thumb.svg",
+   "json": "pages/jellyfish.json"
+  },
+  {
+   "id": "seahorses",
+   "title": "Seahorses",
+   "kind": "detailed",
+   "steps": 16,
+   "cviSteps": 5,
+   "thumb": "pages/seahorses-thumb.svg",
+   "json": "pages/seahorses.json"
+  },
+  {
+   "id": "starfish-shell",
+   "title": "Starfish and Shell",
+   "kind": "simple",
+   "steps": 5,
+   "cviSteps": 4,
+   "thumb": "pages/starfish-shell-thumb.svg",
+   "json": "pages/starfish-shell.json"
+  },
+  {
+   "id": "treasure",
+   "title": "Sunken Treasure",
+   "kind": "detailed",
+   "steps": 18,
+   "cviSteps": 6,
+   "thumb": "pages/treasure-thumb.svg",
+   "json": "pages/treasure.json"
+  },
+  {
+   "id": "pufferfish",
+   "title": "Pufferfish",
+   "kind": "simple",
+   "steps": 5,
+   "cviSteps": 4,
+   "thumb": "pages/pufferfish-thumb.svg",
+   "json": "pages/pufferfish.json"
+  },
+  {
+   "id": "whale-family",
+   "title": "Whale Family",
+   "kind": "detailed",
+   "steps": 10,
+   "cviSteps": 5,
+   "thumb": "pages/whale-family-thumb.svg",
+   "json": "pages/whale-family.json"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+/* NARBE Color Splash - Page Maker (a mouse-and-keyboard tool for making your own pages). */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: 'Baloo 2', system-ui, sans-serif; background: #FFF7EA; color: #2B1B3D; height: 100vh; display: flex; flex-direction: column; }
+.pm-top { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: #fff; border-bottom: 4px solid #2B1B3D; flex-wrap: wrap; }
+.pm-top h1 { margin: 0 12px 0 0; font-size: 28px; }
+.pm-btn { font: inherit; font-weight: 700; font-size: 16px; padding: 8px 14px; border: 3px solid #2B1B3D; border-radius: 14px; background: #fff; cursor: pointer; box-shadow: 0 3px 0 #2B1B3D; }
+.pm-btn:disabled { opacity: .4; cursor: default; }
+.pm-btn:focus-visible { outline: 4px solid #FFD400; outline-offset: 2px; }
+.pm-primary { background: #FFD23F; }
+.pm-back { margin-left: auto; }
+.pm-small { font-size: 13px; padding: 2px 8px; box-shadow: none; }
+.pm-main { flex: 1; display: flex; min-height: 0; }
+.pm-canvas { flex: 1; display: flex; flex-direction: column; padding: 14px; gap: 10px; min-width: 0; }
+.pm-empty { margin: auto; max-width: 640px; background: #fff; border: 4px solid #2B1B3D; border-radius: 24px; padding: 20px 28px; font-size: 19px; }
+.pm-view { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.pm-view svg { max-width: 100%; max-height: 100%; background: #fff; border: 4px solid #2B1B3D; border-radius: 12px; }
+.pm-view path[data-n] { cursor: pointer; }
+.pm-view path[data-n]:hover { opacity: .8; }
+.pm-view .num circle { fill: #fff; stroke: #C00; stroke-width: 3; cursor: pointer; }
+.pm-view .num text { fill: #C00; text-anchor: middle; font-weight: 800; font-family: Arial, sans-serif; pointer-events: none; }
+.pm-view .pm-sel { pointer-events: none; }
+.pm-view-tools { display: flex; gap: 18px; align-items: center; font-weight: 600; flex-wrap: wrap; }
+.pm-detect { background: #fff; border: 3px solid #2B1B3D; border-radius: 14px; padding: 6px 12px; }
+.pm-detect label { margin-right: 14px; }
+.pm-side { width: min(420px, 40vw); overflow: auto; padding: 14px; border-left: 4px solid #2B1B3D; background: #fff; }
+.pm-side fieldset { border: 3px solid #2B1B3D; border-radius: 16px; margin: 0 0 12px; padding: 8px 12px 12px; }
+.pm-side legend { font-weight: 800; font-size: 18px; padding: 0 6px; }
+.pm-side label { display: block; margin: 6px 0; font-weight: 600; }
+.pm-side input[type=text], .pm-side textarea, .pm-side select, .pm-pals input { width: 100%; font: inherit; padding: 4px 8px; border: 2px solid #2B1B3D; border-radius: 8px; }
+.pm-side label select + select { margin-top: 4px; }
+.pm-pals { display: flex; gap: 8px; }
+.pm-colors { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+.pm-colors input[type=color] { width: 100%; height: 40px; border: 2px solid #2B1B3D; border-radius: 8px; padding: 0; }
+.pm-note { font-size: 15px; color: #5B4A6E; }
+.pm-mine ul { padding-left: 18px; }
+
+/* Draw Your Own: tools above a 3:2 page; the preview canvas on top takes the pointer. */
+.pm-draw { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.pm-draw-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pm-group-label { font-weight: 800; margin-left: 6px; }
+.pm-tool[aria-pressed="true"], .pm-size[aria-pressed="true"] { background: #FFD23F; transform: translateY(2px); box-shadow: 0 1px 0 #2B1B3D; }
+.pm-draw-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; container-type: size; }
+.pm-pad { position: relative; width: min(100cqw, 150cqh); aspect-ratio: 3 / 2; background: #fff; border: 4px solid #2B1B3D; border-radius: 12px; overflow: hidden; }
+.pm-pad canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#pm-draw-preview { cursor: crosshair; touch-action: none; }
+.pm-empty .pm-btn { margin-top: 6px; }
+
+/* Click to paint: color swatches under the picture. */
+.pm-paint { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-weight: 600; }
+.pm-swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+.pm-swatch { width: 32px; height: 32px; border-radius: 50%; border: 3px solid #2B1B3D; cursor: pointer; padding: 0; }
+.pm-swatch.on { outline: 4px solid #FFD400; outline-offset: 2px; }
+.pm-paint-other input { width: 44px; height: 32px; border: 2px solid #2B1B3D; border-radius: 8px; padding: 0; vertical-align: middle; }

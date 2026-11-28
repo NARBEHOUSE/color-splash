@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color Splash Page Maker</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/bennyshub/images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/bennyshub/images/favicon-16.png">
+<link href="/bennyshub/shared/offline-vendor/fonts/baloo2.css" rel="stylesheet">
+<link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+<!--
+  NARBE Color Splash - Page Maker (make your own coloring pages; needs a mouse and keyboard).
+  The game warns before opening it (Settings > Page Maker), as ACCESSIBILITY.md section 7 asks.
+-->
+<header class="pm-top">
+  <h1>Page Maker</h1>
+  <button id="pm-drawnew" class="pm-btn">Draw Your Own</button>
+  <label class="pm-btn">Load a Line Drawing…<input id="pm-file" type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
+  <select id="pm-open" class="pm-btn" title="Open a page from the library to change its names and colors"><option value="">Open a Library Page…</option></select>
+  <button id="pm-save" class="pm-btn pm-primary" disabled>Save to My Pages</button>
+  <button id="pm-download" class="pm-btn" disabled>Download Files</button>
+  <button id="pm-back" class="pm-btn pm-back">Back to Color Splash</button>
+</header>
+
+<main class="pm-main">
+  <section class="pm-canvas">
+    <div id="pm-empty" class="pm-empty">
+      <h2>Make your own coloring page</h2>
+      <ol>
+        <li><b>Draw Your Own</b> with the pen and shapes, or <b>load a line drawing</b>: black lines on white,
+          every shape closed. A scanned drawing or a printable coloring page works.</li>
+        <li><b>Click each area</b> to name it and pick its colors, or turn on <b>Click to paint</b> and paint the
+          areas the colors you want. The biggest areas are colored first.</li>
+        <li><b>Save to My Pages</b>. The page appears on the bookshelf, ready to color with switches.</li>
+      </ol>
+      <button id="pm-drawstart" class="pm-btn pm-primary">Draw Your Own</button>
+    </div>
+
+    <div id="pm-draw" class="pm-draw" hidden>
+      <div class="pm-draw-bar" role="toolbar" aria-label="Drawing tools">
+        <span class="pm-group-label">Draw</span>
+        <button class="pm-btn pm-tool" data-tool="pen" aria-pressed="true">Pen</button>
+        <button class="pm-btn pm-tool" data-tool="line" aria-pressed="false">Line</button>
+        <button class="pm-btn pm-tool" data-tool="circle" aria-pressed="false">Circle</button>
+        <button class="pm-btn pm-tool" data-tool="box" aria-pressed="false">Box</button>
+        <button class="pm-btn pm-tool" data-tool="eraser" aria-pressed="false">Eraser</button>
+        <span class="pm-group-label">Size</span>
+        <button class="pm-btn pm-size" data-size="8" aria-pressed="false">Thin</button>
+        <button class="pm-btn pm-size" data-size="14" aria-pressed="true">Medium</button>
+        <button class="pm-btn pm-size" data-size="22" aria-pressed="false">Thick</button>
+        <button id="pm-undo" class="pm-btn" disabled title="Ctrl+Z">Undo</button>
+        <button id="pm-clear" class="pm-btn">Start Over</button>
+        <button id="pm-drawcancel" class="pm-btn">Cancel</button>
+        <button id="pm-drawdone" class="pm-btn pm-primary">Find the Areas</button>
+      </div>
+      <div class="pm-draw-stage">
+        <div class="pm-pad">
+          <canvas id="pm-draw-canvas" width="1536" height="1024" aria-label="Drawing page"></canvas>
+          <canvas id="pm-draw-preview" width="1536" height="1024" aria-hidden="true"></canvas>
+        </div>
+      </div>
+      <p class="pm-note">Close every shape so it can be colored: lines must meet, and the edge of the page closes a
+        shape too. Thick lines make bigger, easier areas. Each closed space becomes one part to color.</p>
+    </div>
+
+    <div id="pm-view" class="pm-view" hidden></div>
+    <div class="pm-view-tools" id="pm-tools" hidden>
+      <label><input type="checkbox" id="pm-numbers" checked> Show numbers</label>
+      <label><input type="checkbox" id="pm-cvi"> Show the Simple High Contrast version</label>
+      <button id="pm-editdraw" class="pm-btn pm-small" hidden>Change the Drawing</button>
+      <span id="pm-stats"></span>
+    </div>
+    <div class="pm-paint" id="pm-paint" hidden>
+      <label class="pm-paint-toggle"><input type="checkbox" id="pm-paintmode"> Click to paint</label>
+      <span id="pm-swatches" class="pm-swatches"></span>
+      <label class="pm-paint-other">Other <input type="color" id="pm-brushcolor" value="#e53935"></label>
+    </div>
+    <details class="pm-detect" id="pm-detect" hidden>
+      <summary>Finding the areas</summary>
+      <label>Line darkness <input type="range" id="pm-ink" min="80" max="220" value="150"></label>
+      <label>Close small gaps <input type="range" id="pm-gaps" min="0" max="5" value="2"></label>
+      <label>Smallest area <input type="range" id="pm-min" min="1" max="20" value="4"></label>
+      <button id="pm-redetect" class="pm-btn">Find the Areas Again</button>
+      <p class="pm-note">Areas that stay the same keep their names and colors.</p>
+    </details>
+  </section>
+
+  <aside class="pm-side" id="pm-side" hidden>
+    <fieldset>
+      <legend>The page</legend>
+      <label>Title <input id="pm-title" type="text" maxlength="40"></label>
+      <label>What it shows (spoken when it opens) <textarea id="pm-desc" rows="2" maxlength="200"></textarea></label>
+      <label>Kind <select id="pm-kind"><option value="simple">Simple (up to 8 presses)</option><option value="detailed">Detailed (up to 30 presses)</option></select></label>
+      <label>Finish <select id="pm-overlay"></select></label>
+      <label>Finish sound <select id="pm-sound"></select></label>
+      <label>Comes alive <select id="pm-actor"><option value="">Nothing</option></select> <select id="pm-move"></select></label>
+      <label>Palettes <span class="pm-pals"><input id="pm-pal1" value="Sunset"><input id="pm-pal2" value="Neon"></span></label>
+    </fieldset>
+    <fieldset id="pm-region" disabled>
+      <legend>Area <span id="pm-rnum">-</span> <small id="pm-rstep"></small></legend>
+      <label>Name ("The ___ is red") <input id="pm-label" type="text" maxlength="30"></label>
+      <label>Part of (a thing, like "dog" or "fish 2") <input id="pm-object" type="text" maxlength="30"></label>
+      <label>Group (for Fix a Spot) <input id="pm-group" type="text" maxlength="20" list="pm-groups"></label>
+      <label>High contrast part (areas with the same name join into one big part) <input id="pm-cvisec" type="text" maxlength="20" list="pm-cvis"></label>
+      <div class="pm-colors">
+        <label>Color <input id="pm-c0" type="color"></label>
+        <label>Paint choice 2 <input id="pm-c1" type="color"></label>
+        <label>Paint choice 3 <input id="pm-c2" type="color"></label>
+        <label><span id="pm-p1name">Sunset</span> <input id="pm-p1" type="color"></label>
+        <label><span id="pm-p2name">Neon</span> <input id="pm-p2" type="color"></label>
+      </div>
+      <button id="pm-same" class="pm-btn">Use These for Every Area Named the Same</button>
+    </fieldset>
+    <p class="pm-note" id="pm-status"></p>
+    <details class="pm-mine">
+      <summary>My Pages</summary>
+      <ul id="pm-list"></ul>
+    </details>
+  </aside>
+</main>
+<datalist id="pm-groups"></datalist>
+<datalist id="pm-cvis"></datalist>
+
+<script src="js/colors.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/regions.js"></script>
+<script src="js/library.js"></script>
+<script src="js/editor.js"></script>
+</body>
+</html>

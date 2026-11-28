@@ -1,0 +1,135 @@
+{
+ "version": 1,
+ "shelves": [
+  {
+   "id": "holidays",
+   "title": "Holidays",
+   "books": [
+    "winter-holidays"
+   ]
+  },
+  {
+   "id": "seasons",
+   "title": "Seasons",
+   "books": [
+    "seasons"
+   ]
+  },
+  {
+   "id": "animals",
+   "title": "Animals",
+   "books": [
+    "ocean"
+   ]
+  },
+  {
+   "id": "nature",
+   "title": "Nature",
+   "books": [
+    "flowers-trees"
+   ]
+  },
+  {
+   "id": "sky-water",
+   "title": "Sky and Water",
+   "books": [
+    "skies"
+   ]
+  },
+  {
+   "id": "places",
+   "title": "Places",
+   "books": [
+    "places"
+   ]
+  },
+  {
+   "id": "things-that-go",
+   "title": "Things That Go",
+   "books": [
+    "things-that-go"
+   ]
+  },
+  {
+   "id": "food-fun",
+   "title": "Food and Fun",
+   "books": [
+    "treats-fun"
+   ]
+  }
+ ],
+ "books": [
+  {
+   "id": "winter-holidays",
+   "title": "Winter Holidays",
+   "shelf": "holidays",
+   "cover": "books/winter-holidays/pages/snowman-night-thumb.svg",
+   "coverPage": "snowman-night",
+   "pageCount": 12,
+   "ambient": "winter"
+  },
+  {
+   "id": "seasons",
+   "title": "All Year Round",
+   "shelf": "seasons",
+   "cover": "books/seasons/pages/rain-boots-thumb.svg",
+   "coverPage": "rain-boots",
+   "pageCount": 12,
+   "ambient": "seasons"
+  },
+  {
+   "id": "ocean",
+   "title": "Ocean Friends",
+   "shelf": "animals",
+   "cover": "books/ocean/pages/sea-turtle-thumb.svg",
+   "coverPage": "sea-turtle",
+   "pageCount": 12,
+   "ambient": "ocean"
+  },
+  {
+   "id": "flowers-trees",
+   "title": "Flowers and Trees",
+   "shelf": "nature",
+   "cover": "books/flowers-trees/pages/sunflower-thumb.svg",
+   "coverPage": "sunflower",
+   "pageCount": 12,
+   "ambient": "meadow"
+  },
+  {
+   "id": "skies",
+   "title": "Sunsets and Skies",
+   "shelf": "sky-water",
+   "cover": "books/skies/pages/rainbow-clouds-thumb.svg",
+   "coverPage": "rainbow-clouds",
+   "pageCount": 12,
+   "ambient": "breeze"
+  },
+  {
+   "id": "places",
+   "title": "Places to Go",
+   "shelf": "places",
+   "cover": "books/places/pages/tent-thumb.svg",
+   "coverPage": "tent",
+   "pageCount": 12,
+   "ambient": "places"
+  },
+  {
+   "id": "things-that-go",
+   "title": "Things That Go",
+   "shelf": "things-that-go",
+   "cover": "books/things-that-go/pages/car-thumb.svg",
+   "coverPage": "car",
+   "pageCount": 12,
+   "ambient": "go"
+  },
+  {
+   "id": "treats-fun",
+   "title": "Treats and Fun",
+   "shelf": "food-fun",
+   "cover": "books/treats-fun/pages/ice-cream-cone-thumb.svg",
+   "coverPage": "ice-cream-cone",
+   "pageCount": 12,
+   "ambient": "treats"
+  }
+ ]
+}
