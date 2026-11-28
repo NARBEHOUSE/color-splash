@@ -65,7 +65,7 @@ NCS.Page = (function () {
         overlay.className = 'ncs-overlay';
         host.appendChild(overlay);
 
-        // Rainbow and sparkle fills (the rare surprises).
+        // Rainbow and sparkle fills: no press makes them any more (2026-11-28), but older saved pictures may have them.
         const rainbow = el('linearGradient', { id: id + '-rainbow', gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: W, y2: H }, defs);
         NCS.Colors.RAINBOW.forEach((c, i, a) => el('stop', { offset: (i / (a.length - 1)).toFixed(2), 'stop-color': c }, rainbow));
         const sparkles = new Map();

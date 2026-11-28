@@ -56,12 +56,6 @@ NCS.Settings = (function () {
         music: [
             { id: 0, name: 'Off', level: 0 }, { id: 1, name: 'Low', level: 0.12 },
             { id: 2, name: 'Medium', level: 0.25 }, { id: 3, name: 'High', level: 0.42 }
-        ],
-        voiceRate: [
-            { id: 0.8, name: 'Slow' }, { id: 1, name: 'Normal' }, { id: 1.2, name: 'Fast' }
-        ],
-        voiceVolume: [
-            { id: 0.4, name: 'Quiet' }, { id: 0.7, name: 'Medium' }, { id: 1, name: 'Loud' }
         ]
     };
 
@@ -70,7 +64,6 @@ NCS.Settings = (function () {
         pauseStyle: 'scan',
         pauseHold: 1500,
         sweep: false,          // Hold to Sweep in More colors (two switches only)
-        surprises: true,       // the rare rainbow and sparkle fills
         cvi: false,
         cviOutline: 'yellow',
         highlight: 'yellow',
@@ -78,8 +71,6 @@ NCS.Settings = (function () {
         captions: false,
         sfx: 2,
         music: 1,
-        voiceRate: 1,
-        voiceVolume: 1,
         myPagesShelf: 'places'
     };
 

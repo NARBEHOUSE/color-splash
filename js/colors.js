@@ -142,7 +142,7 @@
         }));
     }
 
-    /** The rainbow, for the rare surprise fill. */
+    /** The rainbow fill (older saved pictures may have one; no press makes it any more). */
     const RAINBOW = ['#E53935', '#FB8C00', '#FDD835', '#43A047', '#1E88E5', '#8E24AA'];
 
     const api = { hexToRgb, rgbToHex, hexToHsl, hslToHex, baseHex, nameOf, cvi, inkOn, RING, hueColor, shades, RAINBOW };

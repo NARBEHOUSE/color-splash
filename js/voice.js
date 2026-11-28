@@ -1,9 +1,10 @@
 /**
  * NARBE Color Splash - speech, through the hub's shared voice manager.
  *
- * Text to Speech on/off and the chosen voice live in NarbeVoiceManager and are
- * never copied here. This game adds its own Voice Speed and Voice Volume (passed
- * per sentence, so other games are not changed) and optional large captions.
+ * Text to Speech on/off, the chosen voice, its speed and its volume all live in
+ * NarbeVoiceManager (the hub's voice settings) and are never copied here, like every
+ * other hub game. This game adds only optional large captions. (Its own Voice Speed
+ * and Voice Volume rows were removed on 2026-11-28: no other game has them.)
  *
  *   speak(text)  says it now, interrupting (scan labels, choices)
  *   say(text)    queues it after whatever is being said (descriptions, finishes),
@@ -32,7 +33,7 @@ NCS.Voice = (function () {
     function raw(text, opts) {
         caption(text);
         try {
-            return text && vm() ? vm().speak(text, Object.assign({ rate: NCS.Settings.get('voiceRate'), volume: NCS.Settings.get('voiceVolume') }, opts || {})) : null;
+            return text && vm() ? vm().speak(text, Object.assign({}, opts || {})) : null;
         } catch (e) { return null; }
     }
 

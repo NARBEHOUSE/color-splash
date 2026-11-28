@@ -109,8 +109,11 @@ button { font-family: inherit; color: inherit; }
 .ncs-tile { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: stretch; padding: 8px 8px 6px; gap: 4px; }
 .ncs-tile-pic { display: block; flex: 1 1 auto; min-height: 0; border-radius: 14px; overflow: hidden; background: #fff; border: 3px solid var(--ink); position: relative; }
 .ncs-thumb-pic, .ncs-thumb-pic svg { width: 100%; height: 100%; display: block; }
-.ncs-tile-name { font-size: clamp(16px, 1.9vw, 24px); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ncs-tile-count { font-size: clamp(13px, 1.4vw, 17px); color: var(--ink-soft); text-align: center; min-height: 1.2em; }
+/* The name and count never shrink (flex: none); only the picture gives up height when a row is short. The name's
+   overflow: hidden (for the ellipsis) takes away a flex item's usual "never smaller than my text" floor, so it used
+   to shrink with the picture and lose the bottom of its letters (2026-11-28). */
+.ncs-tile-name { flex: none; font-size: clamp(16px, 1.9vw, 24px); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ncs-tile-count { flex: none; font-size: clamp(13px, 1.4vw, 17px); color: var(--ink-soft); text-align: center; min-height: 1.2em; }
 .ncs-tile-count.has { color: #B26B00; }
 .ncs-shelf-tile:nth-child(4n+1) { background: #FFE8E8; } .ncs-shelf-tile:nth-child(4n+2) { background: #E6F8FB; }
 .ncs-shelf-tile:nth-child(4n+3) { background: #FFF6D6; } .ncs-shelf-tile:nth-child(4n+4) { background: #EFE7FF; }
@@ -356,8 +359,8 @@ button { font-family: inherit; color: inherit; }
 .ncs-act-flutter { --d: .45s; animation-name: ncs-flutter; }
 .ncs-act-flicker { --d: .9s; animation-name: ncs-flicker; }
 .ncs-act-glow { --d: 2.6s; animation-name: ncs-glow; }
-.ncs-act-shine { --d: 3.6s; animation-name: ncs-shine; }
-.ncs-act-twinkle { --d: 1.6s; animation-name: ncs-twinkle; }
+.ncs-act-shine { --d: 3.6s; animation-name: ncs-act-shine; }
+.ncs-act-twinkle { --d: 1.6s; animation-name: ncs-act-twinkle; }
 .ncs-act-spin { --d: 14s; animation-name: ncs-spin; animation-timing-function: linear; }
 .ncs-act-rumble { --d: .45s; animation-name: ncs-rumble; animation-timing-function: linear; }
 .ncs-act-puff { --d: 3.6s; animation-name: ncs-puff; }
@@ -386,9 +389,8 @@ button { font-family: inherit; color: inherit; }
 @keyframes ncs-flutter { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.65); } }
 @keyframes ncs-flicker { 0%, 100% { transform: scale(1, 1) skewX(0deg); } 25% { transform: scale(.96, 1.08) skewX(2deg); } 50% { transform: scale(1.02, .97) skewX(-1deg); } 75% { transform: scale(.97, 1.06) skewX(-2deg); } }
 @keyframes ncs-glow { 0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 230, 120, 0)); } 50% { filter: drop-shadow(0 0 18px rgba(255, 230, 120, .95)); } }
-@keyframes ncs-shine { 0%, 100% { filter: drop-shadow(0 0 4px rgba(255, 236, 150, .5)); transform: scale(1); } 50% { filter: drop-shadow(0 0 26px rgba(255, 236, 150, 1)); transform: scale(1.035); } }
-@keyframes ncs-twinkle { 0%, 100% { filter: drop-shadow(0 0 2px rgba(255, 250, 200, .4)); transform: scale(.9); } 50% { filter: drop-shadow(0 0 14px rgba(255, 250, 200, 1)); transform: scale(1.12); } }
-@keyframes ncs-spin { to { transform: rotate(360deg); } }
+@keyframes ncs-act-shine { 0%, 100% { filter: drop-shadow(0 0 4px rgba(255, 236, 150, .5)); transform: scale(1); } 50% { filter: drop-shadow(0 0 26px rgba(255, 236, 150, 1)); transform: scale(1.035); } }
+@keyframes ncs-act-twinkle { 0%, 100% { filter: drop-shadow(0 0 2px rgba(255, 250, 200, .4)); transform: scale(.9); } 50% { filter: drop-shadow(0 0 14px rgba(255, 250, 200, 1)); transform: scale(1.12); } }
 @keyframes ncs-rumble { 0%, 50%, 100% { transform: translateY(0); } 25% { transform: translateY(-2px); } 75% { transform: translateY(-1px); } }
 @keyframes ncs-puff { 0%, 100% { transform: translateY(0) scale(1); opacity: 1; } 50% { transform: translateY(-12px) scale(1.06); opacity: .85; } }
 @keyframes ncs-gush { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.04, 1.1); } }

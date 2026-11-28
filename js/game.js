@@ -24,7 +24,7 @@ NCS.Game = (function () {
 
     const G = {
         bookId: null, book: null, pageId: null, page: null, view: null, cvi: false,
-        mode: 'color', palette: 0, fills: {}, steps: [], sinceSurprise: 0, lastPaint: null,
+        mode: 'color', palette: 0, fills: {}, steps: [], lastPaint: null,
         surpriseScope: null, finished: false, opening: 0
     };
 
@@ -131,7 +131,6 @@ NCS.Game = (function () {
             G.palette = saved && saved.palette !== undefined && G.mode === 'palette' ? saved.palette : 0;
             G.paletteChosen = !!(saved && saved.mode === 'palette' && Object.keys(G.fills).length);
             G.finished = false;
-            G.sinceSurprise = 0;
             G.steps = buildSteps();
             G.view = NCS.Page.create(UI().paperEl(), { page: G.page, svg: res.svg, cvi });
             G.view.setAll(viewFills(G.fills));
@@ -176,25 +175,16 @@ NCS.Game = (function () {
         if (!G.page || G.finished) return;
         const s = nextStep();
         if (!s) return finishPage();
-        let fills = autoColors(s);
-        let special = null;
-        G.sinceSurprise++;
-        // Every so often a press fills with a rainbow or sparkles (not in CVI: no busy patterns).
-        const big = s.regions.map(region).filter(Boolean).reduce((m, r) => Math.max(m, r.share || 0), 0);
-        if (S().get('surprises') && !G.cvi && G.sinceSurprise >= 6 && big < 0.2 && Math.random() < 0.14) {
-            special = Math.random() < 0.5 ? 'rainbow' : 'sparkle';
-            G.sinceSurprise = 0;
-            Object.keys(fills).forEach(id => { fills[id] = special === 'rainbow' ? 'rainbow' : 'sparkle:' + C().baseHex(fills[id]); });
-        }
-        applyStep(s, fills, special);
+        // Every press paints the thing's own color. (The random rainbow and sparkle "surprise fills" were removed on
+        // 2026-11-28: sparkles landing on bread crust made no sense. Old saves that have them still draw.)
+        applyStep(s, autoColors(s));
     }
 
-    function applyStep(s, fills, special) {
+    function applyStep(s, fills) {
         Object.assign(G.fills, fills);
         save();
         const first = fills[s.regions[0]];
-        if (special === 'rainbow') NCS.Sound.rainbow(); else if (special === 'sparkle') NCS.Sound.sparkle(); else NCS.Sound.splash(first);
-        if (special) NCS.Voice.speak(special === 'rainbow' ? 'Rainbow!' : 'Sparkles!');
+        NCS.Sound.splash(first);
         const vf = viewFills(G.fills), shown = {};
         s.ids.forEach(id => { if (vf[id]) shown[id] = vf[id]; });
         UI().progress();
@@ -251,7 +241,7 @@ NCS.Game = (function () {
         const text = NCS.Describe.confirm(s.label, color);
         const last = !nextStep() || (nextStep() === s && G.steps.filter(x => !stepFilled(x)).length === 1);
         if (last) G.pendingLine = text;        // said just before the finish, not cut off by it
-        applyStep(s, fills, null);
+        applyStep(s, fills);
         if (last) { if (!G.finished && UI().current() !== 'play') UI().show('play'); return; }
         if (fixing) {
             UI().show('play', { restore: G.mode === 'paint' ? null : 'play:color' });

@@ -1046,8 +1046,6 @@ NCS.UI = (function () {
             top: { title: 'Settings', rows: [
                 { id: 'tts', label: 'Text to Speech', value: () => onOff(ttsOn()), action: () => { try { vm().toggleTTS(); } catch (e) { /* none */ } }, after: () => ttsOn() ? 'Speech on.' : '' },
                 { id: 'voice', label: 'Voice', value: voiceName, action: () => { try { vm().cycleVoice(); } catch (e) { /* none */ } }, after: () => 'Voice, ' + voiceName() + '.' },
-                listRow('voiceRate', 'Voice Speed'),
-                listRow('voiceVolume', 'Voice Volume'),
                 listRow('mode', 'Play Mode', () => 'Play mode, ' + S().option('mode').say),
                 { id: 'cvi', label: 'Simple High Contrast', value: () => onOff(s.get('cvi')), action: () => s.toggle('cvi'),
                     after: () => s.get('cvi') ? 'Simple high contrast on. A black background, thick bright outlines and big simple pages. A slower scan speed can help.' : 'Simple high contrast off.' },
@@ -1056,8 +1054,6 @@ NCS.UI = (function () {
                 listRow('motion', 'Motion', () => S().option('motion').say),
                 { id: 'captions', label: 'Large Captions', value: () => onOff(s.get('captions')), action: () => s.toggle('captions'),
                     after: () => s.get('captions') ? 'Large captions on. Everything spoken is also written at the top.' : 'Large captions off.' },
-                { id: 'surprises', label: 'Surprise Fills', value: () => onOff(s.get('surprises')), action: () => s.toggle('surprises'),
-                    after: () => s.get('surprises') ? 'Surprise fills on. Now and then a press fills with a rainbow or sparkles.' : 'Surprise fills off.' },
                 listRow('pauseStyle', 'Pause', () => S().option('pauseStyle').say + (S().get('pauseStyle') === 'hold' ? ' Hold for ' + S().name('pauseHold') + '. Color and Palette only; Paint always scans.' : '')),
                 ...(s.get('pauseStyle') === 'hold' ? [listRow('pauseHold', 'Hold to Pause', () => 'Hold Enter for ' + S().name('pauseHold') + ' to pause.')] : []),
                 { id: 'sweep', label: 'Hold to Sweep', value: () => onOff(s.get('sweep')), action: () => s.toggle('sweep'),
