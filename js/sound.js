@@ -187,9 +187,21 @@ NCS.Sound = (function () {
     }
 
     function level() { return NCS.Settings.sfxLevel(); }
+    // Under the TTS voice (2026-12-08): per-sound trim on the per-call gain (each was 1).
+    const TRIM = {
+        book: 0.55, sparkle: 0.44, rainbow: 0.46, tada: 0.32, sticker: 0.7, 'book-done': 0.35,
+        'fin-waves': 0.26, 'fin-birds': 0.37, 'fin-bells': 0.27, 'fin-chimes': 0.27, 'fin-crickets': 0.27,
+        'fin-cheer': 0.28, 'fin-honk': 0.31, 'fin-party': 0.29, 'fin-rocket': 0.3, 'fin-fanfare': 0.35
+    };
+    const FAMILY_TRIM = { splash: 0.66, swoosh: 0.7, tone: 0.7 };
+    function trim(name) {
+        if (TRIM[name] !== undefined) return TRIM[name];
+        const fam = /^(splash|swoosh|tone)-\d+$/.exec(name);
+        return fam ? FAMILY_TRIM[fam[1]] : 1;
+    }
     function play(name, gain) {
         if (!window.SafeAudio || !ready[name]) return false;
-        const v = Math.max(0, Math.min(1, level() * (gain === undefined ? 1 : gain)));
+        const v = Math.max(0, Math.min(1, level() * (gain === undefined ? 1 : gain) * trim(name)));
         if (v <= 0) return false;
         window.SafeAudio.play('ncs-' + name, v);
         return true;
@@ -458,6 +470,7 @@ NCS.Sound = (function () {
     }
 
     let musEl = null, musKind = null, musWanted = false;
+    const MUSIC_TRIM = 0.7;   // under the TTS voice (2026-12-08): was 1 (the Music setting still scales it)
     function applyMusic() {
         const lvl = NCS.Settings.musicLevel();
         if (!musWanted || !musKind || lvl <= 0) { if (musEl) musEl.pause(); return; }
@@ -472,7 +485,7 @@ NCS.Sound = (function () {
         try {
             if (!musEl) { musEl = new Audio(); musEl.loop = true; }
             if (musEl.dataset.kind !== kind) { musEl.src = songUrls[kind]; musEl.dataset.kind = kind; }
-            musEl.volume = lvl;
+            musEl.volume = lvl * MUSIC_TRIM;
             const p = musEl.play();
             if (p && p.catch) p.catch(() => { /* waits for the first press */ });
         } catch (e) { console.warn('[NCS] music', e); }
