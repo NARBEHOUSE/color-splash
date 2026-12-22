@@ -206,7 +206,7 @@ NCS.UI = (function () {
         el.overFoot = node('div', 'ncs-over-foot', el.overCard);
         el.sticker = node('div', 'ncs-sticker-pop', el.play);
         el.savePic = iconBtn('ncs-save-pic', el.play, 'Save Picture', 'save');
-        el.savePic.title = 'Save this picture as a PNG file (mouse or touch)';
+        el.savePic.title = 'Save this picture as a PNG file';
 
         // Settings, help, dialogs.
         el.settings = node('section', 'ncs-screen ncs-center', el.root);
@@ -258,18 +258,6 @@ NCS.UI = (function () {
         });
         [el.holdPause, el.drawPause].forEach(b => b.addEventListener('click', e => { e.preventDefault(); NCS.Game.pause(); }));
         el.stage.addEventListener('click', fixClick);
-        el.savePic.addEventListener('click', function (e) {
-            e.preventDefault();
-            const g = G();
-            if (!g.view) return;
-            g.view.toPngBlob(1).then(function (blob) {
-                const a = document.createElement('a');
-                a.href = URL.createObjectURL(blob);
-                a.download = 'color-splash-' + g.pageId + '.png';
-                document.body.appendChild(a); a.click(); a.remove();
-                setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-            }).catch(err => console.warn('[NCS] save picture', err));
-        });
         el.file.addEventListener('change', function () {
             const f = el.file.files && el.file.files[0];
             el.file.value = '';
@@ -879,13 +867,42 @@ NCS.UI = (function () {
         }
     }
 
+    // The scanner also wires pointer clicks. A separate click listener here
+    // would download two copies and could trap a player in a browser prompt.
+    async function savePicture() {
+        const { view: picture, pageId } = G();
+        if (screen !== 'finish' || !picture || el.savePic.hasAttribute('aria-busy')) return;
+        el.savePic.setAttribute('aria-busy', 'true');
+        try {
+            const blob = await picture.toPngBlob(1);
+            const a = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            try {
+                a.href = url;
+                a.download = 'color-splash-' + pageId + '.png';
+                document.body.appendChild(a);
+                a.click();
+                if (screen === 'finish' && G().view === picture) NCS.Input.announce('Picture download requested.');
+            } finally {
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 4000);
+            }
+        } catch (err) {
+            console.warn('[NCS] save picture', err);
+            if (screen === 'finish' && G().view === picture) NCS.Input.announce('Could not save the picture. Please try again.');
+        } finally {
+            el.savePic.removeAttribute('aria-busy');
+        }
+    }
+
     function finishScannables() {
         const b = view.finishBtns;
         return [
             { id: 'finish:next', el: b.next, speak: 'Next page', action: () => NCS.Game.nextPage() },
             { id: 'finish:again', el: b.again, speak: 'Color it again', action: () => NCS.Game.colorAgain() },
             { id: 'finish:hear', el: b.hear, speak: 'Hear it', action: () => NCS.Game.hearIt() },
-            { id: 'finish:shelf', el: b.shelf, speak: 'Bookshelf', action: () => NCS.Game.toShelf() }
+            { id: 'finish:shelf', el: b.shelf, speak: 'Bookshelf', action: () => NCS.Game.toShelf() },
+            { id: 'finish:save', el: el.savePic, speak: 'Save picture', action: savePicture }
         ];
     }
 
@@ -1180,7 +1197,7 @@ NCS.UI = (function () {
             auto ? 'The highlight moves by itself. *Enter* chooses.' : '*Space* moves the highlight. *Hold Space* to go back. *Enter* chooses.',
             hold ? 'In Color and Palette, *every press colors*. *Hold Enter* to pause.' : '*Pause* is next to Color. In Pause: *I Need Help*, *Hear It*, *Fix a Spot*, *Bookshelf* and *Settings*.',
             'In a row, the highlight goes round and round. The *Back* stop (a dashed line round the row) goes back.',
-            'There are no wrong colors, no timers and no way to lose. A finished page earns a *sticker*.'
+            'There are no wrong colors, no timers and no way to lose. A finished page earns a *sticker*. Scan past *Bookshelf* to *Save Picture* for a PNG copy.'
         ]];
     }
     function renderHelp() {
