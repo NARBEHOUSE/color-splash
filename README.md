@@ -10,3 +10,7 @@ test it on your computer, serve it next to a copy of the Benny's Hub site rather
 own (on its own there is no speech, sound or scanning).
 
 Licensed under the MIT License (see `LICENSE`).
+
+## Hub switch controls
+
+Use **Scan** (Space by default) to move the highlight and **Select** (Enter) to choose. With **Auto Scan**, the highlight moves for you. In [Hub Settings](https://narbehouse.github.io/bennyshub/), you can change the buttons and choose whether a tap acts on press or on release. With **On Press** or hold shortcuts off, each tap acts once. To turn off Auto Scan in a game, select the same setting again to confirm.

@@ -157,7 +157,7 @@ NCS.UI = (function () {
         el.paintPause = iconBtn('ncs-bar-btn ncs-pause-btn', el.paintBar, 'Pause', 'pause');
         // Free play (Pause: Hold Enter): just a Pause button for mouse and touch, with the hold ring.
         el.holdBar = node('div', 'ncs-bar-row ncs-hold-bar', el.bar);
-        el.holdHint = node('span', 'ncs-hold-hint', el.holdBar, 'Press to color. Hold Enter to pause.');
+        el.holdHint = node('span', 'ncs-hold-hint', el.holdBar);
         el.holdPause = iconBtn('ncs-bar-btn ncs-pause-btn ncs-hold-pause', el.holdBar, 'Pause', 'pause');
         el.ring = node('span', 'ncs-ring', el.holdPause);
         el.drawHint = node('div', 'ncs-draw-hint', el.bar, 'Press to see it now');
@@ -288,6 +288,7 @@ NCS.UI = (function () {
         const prev = screen;
         screen = name;
         el.root.dataset.screen = name;
+        if (name === 'play') el.holdHint.textContent = 'Press to color. Hold ' + window.NarbeSwitchInput.label('select') + ' to pause.';
         ['shelf', 'picker', 'surprise', 'play', 'settings', 'help', 'dialog'].forEach(k => el[k].classList.toggle('show', SECTION[name] === k));
         NCS.Sound.ambienceOn(SECTION[name] === 'play' && !!G().page);
         el.over.classList.toggle('show', ['palette', 'pause', 'finish'].indexOf(name) >= 0);
@@ -314,7 +315,12 @@ NCS.UI = (function () {
         else if (name === 'dialog') { renderDialog(); line = view.dialog.title + '. ' + view.dialog.text; }
         fit();
         NCS.Input.refresh(true, opts.restore || null);
-        if (line) NCS.Input.announce(line);
+        if (line) {
+            if (name === 'dialog' && view.dialog.warning) {
+                const ticket = window.NarbeVoiceManager?.speak(line, { force: true, longForm: true });
+                window.NarbeChoiceScanAdapter?.holdForSpeech?.(ticket, line);
+            } else NCS.Input.announce(line);
+        }
         el.live.textContent = line || '';
     }
 
@@ -751,7 +757,8 @@ NCS.UI = (function () {
         });
         el.more.dataset.level = 'sweep';
         NCS.Input.refresh(true);
-        NCS.Voice.speak('More colors. Hold Space to slide round the colors. Enter chooses.');
+        const { scan, select } = window.NarbeSwitchInput.hints();
+        NCS.Voice.speak('More colors. Hold ' + scan + ' to move around the colors. ' + select + ' chooses.');
     }
     function sweepStep(d) {
         const s = view.sweep;
@@ -902,7 +909,8 @@ NCS.UI = (function () {
             { id: 'finish:again', el: b.again, speak: 'Color it again', action: () => NCS.Game.colorAgain() },
             { id: 'finish:hear', el: b.hear, speak: 'Hear it', action: () => NCS.Game.hearIt() },
             { id: 'finish:shelf', el: b.shelf, speak: 'Bookshelf', action: () => NCS.Game.toShelf() },
-            { id: 'finish:save', el: el.savePic, speak: 'Save picture', action: savePicture }
+            { id: 'finish:save', el: el.savePic, speak: 'Save picture', action: () =>
+                warn('Save Picture', 'This downloads your picture and may open a file save window.', 'Save Picture', savePicture, 'finish:save') }
         ];
     }
 
@@ -1071,23 +1079,30 @@ NCS.UI = (function () {
                 listRow('motion', 'Motion', () => S().option('motion').say),
                 { id: 'captions', label: 'Large Captions', value: () => onOff(s.get('captions')), action: () => s.toggle('captions'),
                     after: () => s.get('captions') ? 'Large captions on. Everything spoken is also written at the top.' : 'Large captions off.' },
-                listRow('pauseStyle', 'Pause', () => S().option('pauseStyle').say + (S().get('pauseStyle') === 'hold' ? ' Hold for ' + S().name('pauseHold') + '. Color and Palette only; Paint always scans.' : '')),
-                ...(s.get('pauseStyle') === 'hold' ? [listRow('pauseHold', 'Hold to Pause', () => 'Hold Enter for ' + S().name('pauseHold') + ' to pause.')] : []),
-                { id: 'sweep', label: 'Hold to Sweep', value: () => onOff(s.get('sweep')), action: () => s.toggle('sweep'),
-                    after: () => s.get('sweep') ? 'Hold to sweep on. In More colors, hold Space to slide round the colors. Two switches only.' : 'Hold to sweep off.' },
+                ...(window.NarbeSwitchInput?.tapEnabled?.() ? [] : [
+                    listRow('pauseStyle', 'Pause', () => S().option('pauseStyle').say + (S().get('pauseStyle') === 'hold' ? ' Hold for ' + S().name('pauseHold') + '. Color and Palette only; Paint always scans.' : '')),
+                    ...(s.get('pauseStyle') === 'hold' ? [listRow('pauseHold', 'Hold to Pause', () => 'Hold ' + window.NarbeSwitchInput.label('select') + ' for ' + S().name('pauseHold') + ' to pause.')] : []),
+                ]),
+                ...(window.NarbeSwitchInput.hints().repeat ? [
+                    { id: 'sweep', label: 'Hold to Sweep', value: () => onOff(s.get('sweep')), action: () => s.toggle('sweep'),
+                        after: () => s.get('sweep') ? 'Hold to sweep on. In More colors, hold ' + window.NarbeSwitchInput.label('scan') + ' to move around the colors. Two switches only.' : 'Hold to sweep off.' },
+                ] : []),
                 { id: 'auto', label: 'Auto Scan', value: () => autoOn() ? 'On — One Switch' : 'Off — Two Switches',
                     action: () => { try { sm().toggleAutoScan(); } catch (e) { /* none */ } },
-                    after: () => autoOn() ? 'Auto scan on. One switch. The highlight moves by itself and Enter chooses.' : 'Auto scan off. Two switches. Space moves the highlight and Enter chooses.' },
+                    after: () => window.NarbeSwitchInput.autoHint() },
                 { id: 'speed', label: 'Scan Speed', value: speedLabel, action: () => { try { sm().cycleScanSpeed(); } catch (e) { /* none */ } }, after: () => 'Scan speed, ' + speedLabel() + '.' },
                 listRow('sfx', 'Sound Effects'),
                 listRow('music', 'Book Music'),
                 { id: 'help', label: 'How to Play', nav: true, action: () => { view.helpFrom = 'settings'; show('help'); } },
-                { id: 'maker', label: 'Page Maker', nav: true, action: () => warn('Page Maker', 'The Page Maker makes your own coloring pages. It needs a mouse and keyboard. You will not be able to scan and select with your switch there.', 'Open Page Maker', () => { NCS.Game.leavePage(); location.href = 'editor.html'; }, 'maker') },
+                { id: 'maker', label: 'Page Maker', nav: true, action: () => warn('Page Maker', 'The Page Maker editor needs a mouse and keyboard.', 'Open Page Maker', () => {
+                    NCS.Game.leavePage();
+                    location.href = 'editor.html';
+                }, 'maker') },
                 { id: 'myShelf', label: 'My Pages Shelf', value: () => (NCS.Library.shelf(s.get('myPagesShelf')) || {}).title || s.get('myPagesShelf'),
                     action: () => { const ids = NCS.Library.shelves().map(x => x.id); s.set('myPagesShelf', ids[(ids.indexOf(s.get('myPagesShelf')) + 1) % ids.length]); NCS.Library.reloadCustom(); },
                     after: () => 'Pages made in the Page Maker go on the ' + ((NCS.Library.shelf(s.get('myPagesShelf')) || {}).title || '') + ' shelf.' },
                 { id: 'export', label: 'Export Progress', nav: true, action: () => warn('Export Progress', 'This saves your progress as a file. A save window may open that needs a mouse.', 'Export', exportProgress, 'export') },
-                { id: 'import', label: 'Import Progress', nav: true, action: () => warn('Import Progress', 'This opens a file picker that needs a mouse or touch. You will not be able to scan and select with your switch until it closes.', 'Choose File', () => { el.file.click(); }, 'import') },
+                { id: 'import', label: 'Import Progress', nav: true, action: () => warn('Import Progress', 'This opens a file picker that needs a mouse or touch.', 'Choose File', () => { el.file.click(); }, 'import') },
                 { id: 'resetPage', label: 'Reset a Page', nav: true, action: () => { view.shelfPick = 'reset-page'; show('shelf'); } },
                 { id: 'resetBook', label: 'Reset a Book', nav: true, action: () => { view.shelfPick = 'reset-book'; show('shelf'); } }
             ] }
@@ -1149,10 +1164,22 @@ NCS.UI = (function () {
 
     /** Warn before a one-way door (ACCESSIBILITY.md section 7): spoken on open, safe option first. */
     function warn(title, text, goLabel, go, restoreId) {
-        const back = () => { view.settingsPage = 'top'; show('settings', { restore: 'set:' + restoreId }); };
-        view.dialog = { title, text, goLabel, safeLabel: 'Cancel', back, go: () => { go(); if (screen === 'dialog') back(); } };
+        const back = () => {
+            if (restoreId === 'finish:save') return show('finish', {restore: restoreId});
+            view.settingsPage = 'top';
+            show('settings', { restore: 'set:' + restoreId });
+        };
+        text += ' Switch scanning will not work there. You may need help to return to Color Splash.';
+        view.dialog = { title, text, warning: true, goLabel, safeLabel: 'Cancel', back,
+            go: () => { if (screen === 'dialog') { back(); go(); } } };
         show('dialog');
     }
+    window.addEventListener('keydown', event => {
+        if (screen !== 'dialog' || !['Escape','Backspace','BrowserBack'].includes(event.key)) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (!event.repeat) view.dialog.back();
+    }, true);
     function confirmResetPage(book, p) {
         view.dialog = { title: 'Reset ' + p.title + '?', text: 'All its colors will be erased.', goLabel: 'Reset Page', safeLabel: 'Keep It',
             go: () => { NCS.Progress.resetPage(book.id, p.id); NCS.Voice.speak(p.title + ' is blank again.'); show('pages', { restore: 'page:' + p.id }); },
@@ -1187,15 +1214,15 @@ NCS.UI = (function () {
     // --- how to play ---------------------------------------------------------------------------------------------------------
 
     function helpLines() {
-        const auto = autoOn(), hold = S().get('pauseStyle') === 'hold';
+        const hold = S().get('pauseStyle') === 'hold';
         return [[
             'Pick a *shelf*, then a *book*, then a *page*. *Continue* goes back to the last page you colored. *Play Mode* on the bookshelf picks how you color.',
             '*Color*: every press of *Color* fills the next part of the picture. *Next Page* moves on any time; your colors are saved.',
             '*Palette*: pick a set of colors first, then play like Color. *Paint*: you pick each part\'s color from three, or *More Colors*.',
             '*Surprise Me*: a page draws itself. Press to see it right away.'
         ], [
-            auto ? 'The highlight moves by itself. *Enter* chooses.' : '*Space* moves the highlight. *Hold Space* to go back. *Enter* chooses.',
-            hold ? 'In Color and Palette, *every press colors*. *Hold Enter* to pause.' : '*Pause* is next to Color. In Pause: *I Need Help*, *Hear It*, *Fix a Spot*, *Bookshelf* and *Settings*.',
+            window.NarbeSwitchInput.menuHint(),
+            hold ? 'In Color and Palette, *every press colors*. Hold *' + window.NarbeSwitchInput.label('select') + '* to pause.' : '*Pause* is next to Color. In Pause: *I Need Help*, *Hear It*, *Fix a Spot*, *Bookshelf* and *Settings*.',
             'In a row, the highlight goes round and round. The *Back* stop (a dashed line round the row) goes back.',
             'There are no wrong colors, no timers and no way to lose. A finished page earns a *sticker*. Scan past *Bookshelf* to *Save Picture* for a PNG copy.'
         ]];

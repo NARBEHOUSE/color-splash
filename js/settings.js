@@ -26,7 +26,8 @@ NCS.Settings = (function () {
         ],
         pauseStyle: [
             { id: 'scan', name: 'In the Scan', say: 'Pause in the scan. Color, Pause and Next Page take turns.' },
-            { id: 'hold', name: 'Hold Enter', say: 'Pause, hold Enter. Every press colors. Hold Enter to pause.' }
+            { id: 'hold', get name() { return 'Hold ' + window.NarbeSwitchInput.label('select'); },
+              get say() { return 'Every press colors. Hold ' + window.NarbeSwitchInput.label('select') + ' to pause.'; } }
         ],
         pauseHold: [
             { id: 1000, name: '1 second' }, { id: 1500, name: '1.5 seconds' }, { id: 2000, name: '2 seconds' },
@@ -99,11 +100,16 @@ NCS.Settings = (function () {
 
     load();
 
-    function option(key) { return (LISTS[key] || []).find(o => o.id === settings[key]) || (LISTS[key] || [])[0]; }
+    function get(key) {
+        if (key === 'pauseStyle' && window.NarbeSwitchInput.tapEnabled()) return 'scan';
+        if (key === 'sweep' && !window.NarbeSwitchInput.hints().repeat) return false;
+        return settings[key];
+    }
+    function option(key) { return (LISTS[key] || []).find(o => o.id === get(key)) || (LISTS[key] || [])[0]; }
 
     return {
         LISTS,
-        get: key => settings[key],
+        get,
         set(key, value) { if (!valid(key, value)) return; settings[key] = value; save(); },
         toggle(key) { settings[key] = !settings[key]; save(); return settings[key]; },
         /** Move a list setting on to its next value. */
